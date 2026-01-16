@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نموذج أولي - نظام مراجعة القرآن الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-[Tajawal]">
+  <header class="bg-white shadow-sm sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl sm:text-2xl font-bold">نظام مراجعة القرآن الذكي</h1>
+      <nav class="text-sm text-slate-600 flex gap-4">
+        <a href="#assessment" class="hover:text-emerald-700">تقييم المستوى</a>
+        <a href="#plan" class="hover:text-emerald-700">خطة المراجعة</a>
+        <a href="#review" class="hover:text-emerald-700">المراجعة اليومية</a>
+        <a href="#audio" class="hover:text-emerald-700">مراجعة صوتية</a>
+        <a href="#stats" class="hover:text-emerald-700">الإحصائيات</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-8">
+    <!-- Hero / Intro -->
+    <section class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl p-6 sm:p-8 border border-emerald-200">
+      <h2 class="text-2xl font-bold mb-2">مرحبًا بك</h2>
+      <p class="text-slate-700 mb-4">
+        هذا نموذج أولي يوضح فكرة نظام لمراجعة القرآن يركز على التمكين والاتقان، مع تقييم مستوى الحفظ، خطة مراجعة ذكية، تنبيهات، مراجعة صوتية، وإحصائيات تشجيعية.
+      </p>
+      <div class="text-xs text-slate-500">ملاحظة: خاصية التعرف على الصوت تعمل كتجربة مبدئية عبر متصفحك، وقد تختلف الدقة حسب الجهاز والمتصفح.</div>
+    </section>
+
+    <!-- Assessment -->
+    <section id="assessment" class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+      <h3 class="text-xl font-bold mb-4">تقييم المستوى السريع</h3>
+      <p class="text-slate-700 mb-4">اختر مقدار الوقت اليومي المتاح، ثم قيِّم اتقانك لعينات قصيرة لتقدير مستوى الحفظ الأولي.</p>
+      <form id="assessmentForm" class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-1 text-sm">الوقت المتاح يوميًا</label>
+          <select id="dailyMinutes" class="w-full border rounded-lg px-3 py-2">
+            <option value="10">10 دقائق</option>
+            <option value="15">15 دقيقة</option>
+            <option value="20">20 دقيقة</option>
+            <option value="30" selected>30 دقيقة</option>
+            <option value="45">45 دقيقة</option>
+            <option value="60">60 دقيقة</option>
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1 text-sm">هدف المراجعة</label>
+          <select id="targetScope" class="w-full border rounded-lg px-3 py-2">
+            <option value="juz30">جزء عمّ (الجزء 30)</option>
+            <option value="juz1-5">الأجزاء 1-5</option>
+            <option value="all">المحفوظ كاملاً</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
+          <div class="p-4 border rounded-lg">
+            <div class="font-medium mb-2">سؤال 1: هذه الآية من أي سورة؟</div>
+            <div id="ayah1Text" class="text-sm text-slate-800 mb-2 font-arabic"></div>
+            <div id="ayah1Options" class="space-y-1"></div>
+          </div>
+          <div class="p-4 border rounded-lg">
+            <div class="font-medium mb-2">سؤال 2: هذه الآية من أي سورة؟</div>
+            <div id="ayah2Text" class="text-sm text-slate-800 mb-2 font-arabic"></div>
+            <div id="ayah2Options" class="space-y-1"></div>
+          </div>
+          <div class="p-4 border rounded-lg">
+            <div class="font-medium mb-2">سؤال 3: هذه الآية من أي سورة؟</div>
+            <div id="ayah3Text" class="text-sm text-slate-800 mb-2 font-arabic"></div>
+            <div id="ayah3Options" class="space-y-1"></div>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 flex items-center gap-3 mt-2">
+          <button type="button" id="shuffleQuestions" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg">تبديل العينات</button>
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg">احسب الخطة المبدئية</button>
+          <div id="assessmentResult" class="text-sm text-slate-700"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Plan -->
+    <section id="plan" class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+      <h3 class="text-xl font-bold mb-2">خطة المراجعة اليومية</h3>
+      <p class="text-slate-700 mb-4">يتم توزيع الصفحات حسب مستوى الاتقان والزمن المتاح. يمكنك تعديل الهدف اليومي.</p>
+      <div class="flex flex-wrap items-end gap-4">
+        <div>
+          <label class="block mb-1 text-sm">الصفحات يوميًا</label>
+          <input id="dailyPages" type="number" min="1" max="20" value="5" class="border rounded-lg px-3 py-2 w-28">
+        </div>
+        <div>
+          <label class="block mb-1 text-sm">موعد التذكير</label>
+          <input id="reminderTime" type="time" class="border rounded-lg px-3 py-2 w-36">
+        </div>
+        <button id="savePlan" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-lg">حفظ الخطة</button>
+        <button id="requestNotify" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg">تفعيل الإشعارات</button>
+        <div id="planMsg" class="text-sm text-slate-700"></div>
+      </div>
+    </section>
+
+    <!-- Review -->
+    <section id="review" class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+      <h3 class="text-xl font-bold mb-3">المراجعة اليومية</h3>
+      <p class="text-slate-700 mb-4">اليوم عليك مراجعة <span id="todayPages" class="font-bold">-</span> صفحات. بعد الانتهاء اختر التقييم.</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="markExcellent" class="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">ممتاز</button>
+        <button id="markNeedsWork" class="px-4 py-2 rounded-lg bg-amber-500 text-white hover:bg-amber-600">يحتاج مراجعة</button>
+        <button id="skipToday" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300">تخطي اليوم</button>
+        <div id="reviewMsg" class="text-sm text-slate-700"></div>
+      </div>
+    </section>
+
+    <!-- Audio Review -->
+    <section id="audio" class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+      <h3 class="text-xl font-bold mb-3">مراجعة صوتية (تجريبية)</h3>
+      <p class="text-slate-700 mb-4">يمكنك القراءة بصوتك وسيحاول النظام التعرف على النص (تجريبي عبر متصفحك). اختر مقطعًا قصيرًا كنص مرجعي.</p>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-1 text-sm">النص المرجعي</label>
+          <textarea id="referenceText" class="w-full border rounded-lg p-3 h-40" placeholder="اكتب آيات قصيرة للمقارنة (تجريبي)">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+الرَّحْمَٰنِ الرَّحِيمِ
+مَالِكِ يَوْمِ الدِّينِ</textarea>
+          <div class="text-xs text-slate-500 mt-1">سيتم مقارنة التعرف المبدئي بالنص المرجعي بشكل تقريبي.</div>
+        </div>
+        <div>
+          <label class="block mb-1 text-sm">التعرف على الصوت (عربي)</label>
+          <div class="flex items-center gap-3 mb-2">
+            <button id="startASR" class="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">بدء التسجيل</button>
+            <button id="stopASR" class="px-4 py-2 rounded-lg bg-rose-600 text-white hover:bg-rose-700" disabled>إيقاف</button>
+            <span id="asrStatus" class="text-sm text-slate-600">جاهز</span>
+          </div>
+          <label class="block mb-1 text-sm">النص المتعرف عليه</label>
+          <textarea id="recognizedText" class="w-full border rounded-lg p-3 h-40" placeholder="الناتج التجريبي من التعرف على الصوت سيظهر هنا"></textarea>
+          <div class="mt-2">
+            <button id="scoreASR" class="px-3 py-2 rounded-lg bg-slate-800 text-white">تقدير الاتقان</button>
+            <span id="asrScore" class="ml-3 text-sm"></span>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-500 mt-4">للإصدار الإنتاجي سيتم استبدال هذه الطريقة بمحرك Whisper على الخادم لزيادة الدقة ودعم ضبط التلاوة.</div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+      <h3 class="text-xl font-bold mb-3">الإحصائيات والتحفيز</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-2xl font-bold" id="streakDays">0</div>
+          <div class="text-xs text-slate-600">سلسلة الأيام</div>
+        </div>
+        <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-2xl font-bold" id="totalPages">0</div>
+          <div class="text-xs text-slate-600">صفحات مُراجعة</div>
+        </div>
+        <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-2xl font-bold" id="excellentCount">0</div>
+          <div class="text-xs text-slate-600">ممتاز</div>
+        </div>
+        <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-2xl font-bold" id="needsWorkCount">0</div>
+          <div class="text-xs text-slate-600">يحتاج مراجعة</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-8">
+    نسخة تجريبية أولية لعرض الفكرة - جميع البيانات محفوظة محليًا على جهازك فقط.
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

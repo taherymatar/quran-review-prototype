@@ -1,0 +1,13 @@
+/* Minimal custom tweaks on top of Tailwind */
+:root { color-scheme: light; }
+html, body { height: 100%; }
+textarea { resize: vertical; }
+
+/* Buttons focus visibility */
+button:focus, input:focus, select:focus, textarea:focus {
+  outline: 2px solid #10b98133; /* emerald-500 with transparency */
+  outline-offset: 1px;
+}
+
+/* RTL helper for code-like spans if needed */
+.ltr { direction: ltr; unicode-bidi: bidi-override; }
